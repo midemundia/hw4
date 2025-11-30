@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<%- include('partials/head.ejs') %>
+<body>
+    <header>
+        <h1>Computing Concepts</h1>
+    </header>
+    <hr>
+    <%- include('partials/nav.ejs') %>
+    <br><br>
+    <main>
+        <section>
+            <h2>Overview</h2>
+            <div>
+                Welcome to my Computing Concepts page! This site explores fundamental topics in computer science. That includes Parallelism, Real-time Operating Systems (RTOS), RISC and CISC architectures, and Encryption. Each section provides an overview, architectural insights, and discusses limitations. Dive in to enhance your understanding of these critical computing concepts!
+                <br><br>
+                Feel free to try your hand at a technical trivia question or take in today's random fact before you get started.
+            </div>
+        </section>
+        <section>
+        <!-- TODO: trim this down with css -->
+            <h2>Question of the Moment</h2>
+            <div>
+                <% if (question) { %>
+                    <p><%- question %></p>
+                    
+                    <form id="quizForm" style="margin-top: 20px;">
+                        <%
+                            // Combine all answers and shuffle them
+                            let allAnswers = [correctAnswer, ...incorrectAnswers];
+                            // Simple shuffle
+                            for (let i = allAnswers.length - 1; i > 0; i--) {
+                                const j = Math.floor(Math.random() * (i + 1));
+                                [allAnswers[i], allAnswers[j]] = [allAnswers[j], allAnswers[i]];
+                            }
+                        %>
+                        
+                        <% allAnswers.forEach(function(answer, index) { %>
+                            <div style="margin: 10px 0;">
+                                <label style="cursor: pointer;">
+                                    <input type="radio" name="answer" value="<%- answer %>" style="margin-right: 10px;">
+                                    <%- answer %>
+                                </label>
+                            </div>
+                        <% }); %>
+                        
+                        <button type="submit" style="margin-top: 20px; padding: 10px 20px; cursor: pointer; background-color: #4CAF50; color: white; border: none; border-radius: 5px; font-size: 16px;">
+                            Submit Answer
+                        </button>
+                    </form>
+                    
+                    <div id="resultMessage" style="display: none; margin-top: 20px; padding: 15px; border-radius: 5px; font-weight: bold; font-size: 18px;"></div>
+                    
+                    <script>
+                        const correctAnswer = '<%- correctAnswer %>';
+                        
+                        document.getElementById('quizForm').addEventListener('submit', function(e) {
+                            e.preventDefault();
+                            
+                            const selectedAnswer = document.querySelector('input[name="answer"]:checked');
+                            const resultMessage = document.getElementById('resultMessage');
+                            
+                            if (!selectedAnswer) {
+                                alert('Please select an answer!');
+                                return;
+                            }
+                            
+                            if (selectedAnswer.value === correctAnswer) {
+                                resultMessage.textContent = 'Correct, nice job!';
+                                resultMessage.style.backgroundColor = '#d4edda';
+                                resultMessage.style.color = '#155724';
+                                resultMessage.style.border = '2px solid #c3e6cb';
+                            } else {
+                                resultMessage.textContent = 'Sorry, better luck next time.';
+                                resultMessage.style.backgroundColor = '#f8d7da';
+                                resultMessage.style.color = '#721c24';
+                                resultMessage.style.border = '2px solid #f5c6cb';
+                            }
+                            
+                            resultMessage.style.display = 'block';
+                        });
+                    </script>
+                <% } %>
+            </div>
+        <section>
+            <h2>Random Fact</h2>
+            <div>
+            <div>
+                <h3>Use this information wisely...</h3>
+                <p><%- fact %></p>
+            </div>
+        </section>
+    </main>
+    <%- include('partials/footer.ejs') %>
+</body>
+</html>
